@@ -51,12 +51,12 @@ bankable-bank/
 
 ## Demo Tips for College
 
-1. Login dikhao
-2. Dashboard stats dikhao
-3. Naya customer add karo
-4. Deposit / Withdrawal karo
-5. Receipt generate hota hua dikhao
-6. Mini Statement dikhao
+1. Login 
+2. Dashboard stats 
+3. Add New customer  
+4. Deposit / Withdrawal 
+5. Receipt generate 
+6. Mini Statement 
 
 ---
 Made for College Project Submission
