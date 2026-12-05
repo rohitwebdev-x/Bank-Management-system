@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANKABLE BANK - Admin Panel</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ==================== LOGIN PAGE ==================== -->
+  <div id="loginPage" class="login-page">
+    <div class="login-left">
+      <div class="login-brand">
+        <div class="logo-box">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <h1>BANKABLE BANK</h1>
+      </div>
+      <div class="login-form-box">
+        <h2>Admin Login</h2>
+        <p class="login-sub">Please sign in to continue</p>
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUsername" placeholder="Username" />
+        </div>
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPassword" placeholder="Password" />
+        </div>
+        <button class="btn-login" onclick="handleLogin()">Login</button>
+        <p class="login-footer">Secure. Reliable. Trusted.<br>Your Banking, Our Priority.</p>
+      </div>
+      <p class="copyright">© 2024 BANKABLE BANK. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP ==================== -->
+  <div id="mainApp" class="main-app" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo-small">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+          </svg>
+        </div>
+        <span>BANKABLE BANK</span>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+          <span class="nav-icon">🏠</span> Dashboard
+        </button>
+        <button class="nav-item" data-page="customers" onclick="showPage('customers')">
+          <span class="nav-icon">👥</span> Customer Details
+        </button>
+        <button class="nav-item" data-page="addCustomer" onclick="showPage('addCustomer')">
+          <span class="nav-icon">➕</span> Add Customer
+        </button>
+        <button class="nav-item" data-page="removeCustomer" onclick="showPage('removeCustomer')">
+          <span class="nav-icon">❌</span> Remove Customer
+        </button>
+        <button class="nav-item" data-page="deposit" onclick="showPage('deposit')">
+          <span class="nav-icon">💰</span> Deposit
+        </button>
+        <button class="nav-item" data-page="withdrawal" onclick="showPage('withdrawal')">
+          <span class="nav-icon">📤</span> Withdrawal
+        </button>
+        <button class="nav-item" data-page="miniStatement" onclick="showPage('miniStatement')">
+          <span class="nav-icon">📄</span> Mini Statement
+        </button>
+        <button class="nav-item" data-page="receipt" onclick="showPage('receipt')">
+          <span class="nav-icon">🧾</span> Receipt
+        </button>
+        <button class="nav-item logout" onclick="handleLogout()">
+          <span class="nav-icon">🚪</span> Logout
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="content-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+        </div>
+        <div class="topbar-right">
+          <span id="currentTime"></span>
+          <span id="currentDate"></span>
+          <div class="admin-badge">
+            <span>👤</span> <span id="adminName">bankadmin</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages -->
+      <main class="page-content">
+        <!-- DASHBOARD -->
+        <section id="page-dashboard" class="page active">
+          <div class="welcome-box">
+            <h2>Welcome back, <span id="welcomeName">bankadmin</span> 👋</h2>
+            <p>Here's what's happening with your bank today.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple">👥</div>
+              <div class="stat-info">
+                <p class="stat-label">Total Customers</p>
+                <h3 id="statCustomers">0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green">⬇️</div>
+              <div class="stat-info">
+                <p class="stat-label">Total Deposits</p>
+                <h3 id="statDeposits">₹ 0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange">⬆️</div>
+              <div class="stat-info">
+                <p class="stat-label">Total Withdrawals</p>
+                <h3 id="statWithdrawals">₹ 0</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon blue">🏦</div>
+              <div class="stat-info">
+                <p class="stat-label">Total Balance</p>
+                <h3 id="statBalance">₹ 0</h3>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="section-title">Quick Actions</h3>
+          <div class="quick-actions">
+            <div class="action-card blue-card" onclick="showPage('customers')">
+              <div class="action-icon">👤</div>
+              <div>
+                <h4>Customer Details</h4>
+                <p>Search and view customer information</p>
+              </div>
+              <button class="action-btn">View Details →</button>
+            </div>
+            <div class="action-card green-card" onclick="showPage('addCustomer')">
+              <div class="action-icon">➕</div>
+              <div>
+                <h4>Add Customer</h4>
+                <p>Create a new customer account</p>
+              </div>
+              <button class="action-btn">Add Now →</button>
+            </div>
+            <div class="action-card orange-card" onclick="showPage('deposit')">
+              <div class="action-icon">💰</div>
+              <div>
+                <h4>Deposit</h4>
+                <p>Deposit money into an account</p>
+              </div>
+              <button class="action-btn">Deposit Now →</button>
+            </div>
+            <div class="action-card purple-card" onclick="showPage('withdrawal')">
+              <div class="action-icon">📤</div>
+              <div>
+                <h4>Withdrawal</h4>
+                <p>Withdraw money from an account</p>
+              </div>
+              <button class="action-btn">Withdraw Now →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER DETAILS -->
+        <section id="page-customers" class="page">
+          <h2 class="page-title">Customer Details</h2>
+          <div class="search-bar">
+            <input type="text" id="searchCustomer" placeholder="Search by name or account number..." oninput="renderCustomers()" />
+          </div>
+          <div class="table-wrapper">
+            <table id="customersTable">
+              <thead>
+                <tr>
+                  <th>Account No.</th>
+                  <th>Name</th>
+                  <th>Type</th>
+                  <th>Aadhaar</th>
+                  <th>Branch</th>
+                  <th>Balance (₹)</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="customersTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ADD CUSTOMER -->
+        <section id="page-addCustomer" class="page">
+          <h2 class="page-title">Add New Customer</h2>
+          <div class="form-card">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" id="newName" placeholder="Enter full name" />
+              </div>
+              <div class="form-group">
+                <label>Account Type</label>
+                <select id="newAccType">
+                  <option value="Savings">Savings</option>
+                  <option value="Current">Current</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Aadhaar Number</label>
+                <input type="text" id="newAadhaar" placeholder="12 digit Aadhaar number" maxlength="12" />
+              </div>
+              <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="newPhone" placeholder="10 digit number" maxlength="10" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" id="newAddress" placeholder="Enter full address" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Branch</label>
+                <select id="newBranch">
+                  <option value="Main Branch">Main Branch</option>
+                  <option value="City Branch">City Branch</option>
+                  <option value="Rural Branch">Rural Branch</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Initial Deposit (₹)</label>
+                <input type="number" id="newDeposit" placeholder="Minimum 500" min="500" />
+              </div>
+            </div>
+            <button class="btn-primary" onclick="addCustomer()">Create Account</button>
+          </div>
+        </section>
+
+        <!-- REMOVE CUSTOMER -->
+        <section id="page-removeCustomer" class="page">
+          <h2 class="page-title">Remove Customer</h2>
+          <div class="form-card">
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="removeAccNo" placeholder="Enter account number" />
+            </div>
+            <div class="form-group">
+              <label>Aadhaar Number</label>
+              <input type="text" id="removeAadhaar" placeholder="Enter 12 digit Aadhaar number" maxlength="12" />
+            </div>
+            <button class="btn-danger" onclick="removeCustomer()">Remove Account</button>
+          </div>
+        </section>
+
+        <!-- DEPOSIT -->
+        <section id="page-deposit" class="page">
+          <h2 class="page-title">Deposit Money</h2>
+          <div class="form-card">
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="depAccNo" placeholder="Enter account number" />
+            </div>
+            <div class="form-group">
+              <label>Amount (₹)</label>
+              <input type="number" id="depAmount" placeholder="Enter amount" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Deposit Type</label>
+              <select id="depType">
+                <option value="Cash">Cash</option>
+                <option value="Cheque">Cheque</option>
+                <option value="Online Transfer">Online Transfer</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="doDeposit()">Deposit Now</button>
+          </div>
+        </section>
+
+        <!-- WITHDRAWAL -->
+        <section id="page-withdrawal" class="page">
+          <h2 class="page-title">Withdraw Money</h2>
+          <div class="form-card">
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="wdAccNo" placeholder="Enter account number" />
+            </div>
+            <div class="form-group">
+              <label>Amount (₹)</label>
+              <input type="number" id="wdAmount" placeholder="Enter amount" min="1" />
+            </div>
+            <div class="form-group">
+              <label>Withdrawal Type</label>
+              <select id="wdType">
+                <option value="Cash">Cash</option>
+                <option value="Cheque">Cheque</option>
+                <option value="ATM">ATM</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="doWithdrawal()">Withdraw Now</button>
+          </div>
+        </section>
+
+        <!-- MINI STATEMENT -->
+        <section id="page-miniStatement" class="page">
+          <h2 class="page-title">Mini Statement</h2>
+          <div class="form-card" style="margin-bottom: 20px;">
+            <div class="form-group">
+              <label>Account Number</label>
+              <input type="text" id="stmtAccNo" placeholder="Enter account number" />
+            </div>
+            <button class="btn-primary" onclick="showMiniStatement()">Get Statement</button>
+          </div>
+          <div id="statementResult" class="receipt-box" style="display:none;"></div>
+          <button id="printStmtBtn" class="btn-primary" style="display:none; margin-top:16px;" onclick="printSection('statementResult')">🖨️ Print Statement</button>
+        </section>
+
+        <!-- RECEIPT -->
+        <section id="page-receipt" class="page">
+          <h2 class="page-title">Generate Receipt</h2>
+          <div class="form-card" style="margin-bottom: 20px;">
+            <div class="form-group">
+              <label>Transaction ID</label>
+              <input type="text" id="receiptTxnId" placeholder="Enter Transaction ID (e.g. DEP...)" />
+            </div>
+            <button class="btn-primary" onclick="showReceipt()">Show Receipt</button>
+          </div>
+          <div id="receiptResult" class="receipt-box" style="display:none;"></div>
+          <button id="printReceiptBtn" class="btn-primary" style="display:none; margin-top:16px;" onclick="printSection('receiptResult')">🖨️ Print Receipt</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
